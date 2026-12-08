@@ -1,0 +1,461 @@
+.app {
+  --bg: #1a1f3a;
+  --panel: #252b4d;
+  --panel-2: #2f3660;
+  --line: #3e4677;
+  --text: #f2f3fa;
+  --muted: #aab0d4;
+  --common: #c7ccdf;
+  --rare: #7fb2ff;
+  --epic: #d29cff;
+  --health: #ef6a6a;
+  --stamina: #f4c64f;
+  --gold: #f4c64f;
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-areas:
+    'hud hud hud'
+    'toast toast toast'
+    'inv detail shop'
+    'inv quests shop'
+    'luau luau luau';
+  gap: 0.9rem;
+  min-height: 40rem;
+  padding: 1rem;
+  background: radial-gradient(120% 80% at 50% 0%, #252c56 0%, var(--bg) 60%);
+  color: var(--text);
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+.app button {
+  min-height: 2.4rem;
+  padding: 0 0.9rem;
+  border: 2px solid var(--line);
+  border-radius: 10px;
+  background: var(--panel-2);
+  color: var(--text);
+  font-weight: 700;
+  font-stretch: 110%;
+  transition: transform 120ms var(--ease-out), border-color 140ms ease, background-color 140ms ease;
+}
+
+.app button:hover:not(:disabled) {
+  border-color: #6670b0;
+}
+
+.app button:active:not(:disabled) {
+  transform: scale(0.95);
+}
+
+.app button:disabled,
+.app button[aria-disabled='true'] {
+  opacity: 0.45;
+}
+
+.app :focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: 2px;
+}
+
+.hud {
+  grid-area: hud;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.5rem;
+  padding: 0.9rem 1.1rem;
+  border-radius: 14px;
+  background: rgb(10 12 30 / 0.45);
+}
+
+.bars {
+  flex: 1 1 18rem;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.barRow {
+  display: grid;
+  grid-template-columns: 4.5rem minmax(0, 1fr) 4rem;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.barLabel {
+  font-weight: 800;
+  font-stretch: 115%;
+  font-size: 0.8125rem;
+}
+
+.bar {
+  position: relative;
+  height: 0.9rem;
+  border-radius: 999px;
+  background: rgb(0 0 0 / 0.4);
+  overflow: hidden;
+}
+
+.barGhost,
+.barFill {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  transform-origin: left;
+}
+
+.barGhost {
+  background: #ffffff;
+  opacity: 0.35;
+  transition: transform 700ms var(--ease-in-out) 220ms;
+}
+
+.barFill {
+  transition: transform 160ms var(--ease-out);
+}
+
+.bar[data-tone='health'] .barFill {
+  background: var(--health);
+}
+
+.bar[data-tone='stamina'] .barFill {
+  background: var(--stamina);
+  transition-duration: 100ms;
+}
+
+.barValue {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+
+.hudActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.hudActions button[aria-pressed='true'] {
+  border-color: var(--stamina);
+  color: var(--stamina);
+}
+
+.coins {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 1.35rem;
+  font-weight: 800;
+  font-stretch: 115%;
+  font-variant-numeric: tabular-nums;
+  color: var(--gold);
+}
+
+.coin {
+  display: inline-block;
+  width: 0.9em;
+  height: 0.9em;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: inset 0 0 0 0.14em #c99b22;
+  flex: none;
+}
+
+.toast {
+  grid-area: toast;
+  min-height: 1.4rem;
+  text-align: center;
+  color: var(--muted);
+  font-weight: 600;
+  animation: toast 300ms var(--ease-out);
+}
+
+@keyframes toast {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
+.panel {
+  min-width: 0;
+  padding: 1rem;
+  border: 2px solid var(--line);
+  border-radius: 14px;
+  background: var(--panel);
+}
+
+.panel:nth-of-type(1) {
+  grid-area: inv;
+}
+
+.panel:nth-of-type(2) {
+  grid-area: detail;
+}
+
+.panel:nth-of-type(3) {
+  grid-area: shop;
+}
+
+.panel:nth-of-type(4) {
+  grid-area: quests;
+}
+
+.panelTitle {
+  margin-bottom: 0.75rem;
+  font-size: 1.05rem;
+  font-weight: 800;
+  font-stretch: 118%;
+  letter-spacing: 0;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.app .slot {
+  position: relative;
+  aspect-ratio: 1;
+  min-height: 0;
+  padding: 18%;
+  border-radius: 10px;
+  background: rgb(0 0 0 / 0.25);
+  color: var(--common);
+}
+
+.slot svg {
+  width: 100%;
+  height: 100%;
+}
+
+.slot[data-rarity='rare'] {
+  color: var(--rare);
+}
+
+.slot[data-rarity='epic'] {
+  color: var(--epic);
+}
+
+.app .slot[aria-pressed='true'] {
+  border-color: #ffffff;
+  background: rgb(255 255 255 / 0.08);
+}
+
+.qty {
+  position: absolute;
+  right: 0.3rem;
+  bottom: 0.15rem;
+  color: var(--text);
+  font-size: 0.75rem;
+  font-weight: 800;
+}
+
+.equippedMark {
+  position: absolute;
+  left: 0.3rem;
+  top: 0.15rem;
+  color: var(--gold);
+  font-size: 0.7rem;
+  font-weight: 800;
+}
+
+.detail {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.rarity {
+  font-size: 0.75rem;
+  font-weight: 800;
+  font-stretch: 115%;
+  text-transform: capitalize;
+  color: var(--common);
+}
+
+.rarity[data-rarity='rare'] {
+  color: var(--rare);
+}
+
+.rarity[data-rarity='epic'] {
+  color: var(--epic);
+}
+
+.detailActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.25rem;
+}
+
+.app .primary {
+  background: #4a5ad8;
+  border-color: #6b79f0;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.shop {
+  margin: 0;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.shop li {
+  display: grid;
+  grid-template-columns: 2.4rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.4rem;
+  border-radius: 10px;
+  background: rgb(0 0 0 / 0.2);
+}
+
+.shopIcon {
+  display: grid;
+  place-items: center;
+  width: 2.4rem;
+  height: 2.4rem;
+  padding: 0.4rem;
+  border-radius: 8px;
+  background: rgb(0 0 0 / 0.25);
+  color: var(--common);
+}
+
+.shop li[data-rarity='rare'] .shopIcon {
+  color: var(--rare);
+}
+
+.shopIcon svg {
+  width: 100%;
+  height: 100%;
+}
+
+.shopName {
+  font-weight: 700;
+}
+
+.app .buy {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-width: 4.5rem;
+  justify-content: center;
+  color: var(--gold);
+  font-variant-numeric: tabular-nums;
+}
+
+.quests {
+  margin: 0;
+  display: grid;
+  gap: 0.6rem;
+}
+
+.quests li {
+  display: grid;
+  grid-template-columns: 1.1rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.questCheck {
+  width: 1.1rem;
+  height: 1.1rem;
+  border: 2px solid var(--line);
+  border-radius: 5px;
+  transition: background-color 200ms ease, border-color 200ms ease;
+}
+
+.quests li[data-done] .questCheck {
+  border-color: #7fd39a;
+  background: #7fd39a;
+  animation: pop 320ms var(--ease-out);
+}
+
+.quests li[data-done] .questName {
+  color: var(--muted);
+  text-decoration: line-through;
+}
+
+@keyframes pop {
+  50% {
+    transform: scale(1.25);
+  }
+}
+
+.questProgress {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.8125rem;
+}
+
+.luau {
+  grid-area: luau;
+  padding: 0.75rem 1rem;
+  border-radius: 14px;
+  background: rgb(10 12 30 / 0.45);
+}
+
+.luau summary {
+  cursor: pointer;
+  font-weight: 700;
+  min-height: 2rem;
+  display: flex;
+  align-items: center;
+}
+
+.luau p {
+  margin: 0.5rem 0;
+  color: var(--muted);
+}
+
+.luau pre {
+  margin: 0;
+  padding: 0.9rem;
+  overflow: auto;
+  border-radius: 8px;
+  background: rgb(0 0 0 / 0.35);
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  line-height: 1.5;
+}
+
+@media (max-width: 1000px) {
+  .app {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas:
+      'hud hud'
+      'toast toast'
+      'inv detail'
+      'shop quests'
+      'luau luau';
+  }
+}
+
+@media (max-width: 640px) {
+  .app {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      'hud'
+      'toast'
+      'inv'
+      'detail'
+      'shop'
+      'quests'
+      'luau';
+    padding: 0.75rem;
+  }
+  .barRow {
+    grid-template-columns: 4rem minmax(0, 1fr) 3.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .barGhost {
+    display: none;
+  }
+}

@@ -1,0 +1,73 @@
+.footer {
+  border-top: 1px solid var(--rule);
+  padding-block: clamp(3rem, 6vw, 5rem) 2rem;
+}
+
+.grid {
+  row-gap: 2.5rem;
+}
+
+.grid ul {
+  margin: 0.5rem 0 0;
+  display: grid;
+  gap: 0.25rem;
+}
+
+.contact {
+  grid-column: 1 / span 6;
+}
+
+.emailRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem 1.25rem;
+  margin-top: 0.5rem;
+}
+
+.email {
+  font-size: var(--step-2);
+  font-weight: 380;
+  font-stretch: 112%;
+  letter-spacing: -0.02em;
+  text-decoration-thickness: 1px;
+  overflow-wrap: anywhere;
+}
+
+.copy {
+  border: 0;
+  padding: 0.5rem 0;
+  min-height: 2.75rem;
+  background: none;
+  color: var(--ink-3);
+  font-size: var(--step--1);
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.copy:hover {
+  color: var(--accent);
+}
+
+.col {
+  grid-column: span 3;
+}
+
+.base {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--rule);
+}
+
+@media (max-width: 900px) {
+  .contact {
+    grid-column: 1 / -1;
+  }
+  .col {
+    grid-column: span 6;
+  }
+}

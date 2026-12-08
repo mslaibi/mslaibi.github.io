@@ -1,0 +1,8 @@
+node_modules
+dist
+.ssr
+.qa
+*.local
+.DS_Store
+__pycache__
+*.pyc

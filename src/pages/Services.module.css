@@ -1,0 +1,392 @@
+.jump {
+  display: grid;
+  gap: 0.2rem;
+  margin: 0;
+}
+
+.discipline {
+  padding-block: clamp(2.5rem, 5vw, 4.5rem);
+  border-top: 1px solid var(--ink);
+  scroll-margin-top: 4.5rem;
+}
+
+.disciplineHead {
+  grid-column: 1 / span 4;
+  align-self: start;
+  position: sticky;
+  top: 6.5rem;
+  display: grid;
+  gap: 1rem;
+}
+
+.disciplineName {
+  font-size: var(--step-3);
+  font-weight: 400;
+  font-stretch: 116%;
+  letter-spacing: -0.035em;
+}
+
+.disciplineLede {
+  color: var(--ink-2);
+  max-width: 24em;
+}
+
+.offerings {
+  grid-column: 6 / -1;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: var(--col-gap);
+  margin: 0;
+}
+
+.offering {
+  display: grid;
+  gap: 0.2rem;
+  padding: 1rem 0 1.1rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.offeringName {
+  font-weight: 520;
+  font-stretch: 106%;
+}
+
+.offeringDetail {
+  color: var(--ink-3);
+  font-size: 0.9375rem;
+}
+
+.packages {
+  background: var(--ink);
+  color: var(--paper);
+  margin-top: var(--section);
+}
+
+.packages :global(.lede) {
+  color: #c4c9cf;
+}
+
+.packages :global(.meta) {
+  color: #a9b0b8;
+}
+
+.packagesHead {
+  row-gap: 1.5rem;
+  padding-bottom: clamp(2.5rem, 5vw, 4.5rem);
+}
+
+.packagesHead h2 {
+  grid-column: 1 / span 6;
+}
+
+.packagesNote {
+  grid-column: 7 / -1;
+  align-self: end;
+}
+
+.packageList {
+  margin: 0;
+}
+
+.package {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-areas:
+    'name includes'
+    'for includes'
+    'action includes';
+  grid-template-rows: auto auto 1fr;
+  column-gap: var(--col-gap);
+  row-gap: 1.25rem;
+  padding-block: clamp(2rem, 4vw, 3rem);
+  border-top: 1px solid rgb(236 237 232 / 0.25);
+}
+
+.packageName {
+  grid-area: name;
+  font-size: var(--step-4);
+  font-weight: 300;
+  font-stretch: 122%;
+  letter-spacing: -0.045em;
+  line-height: 0.95;
+}
+
+.packageFor {
+  grid-area: for;
+  max-width: 28em;
+  font-size: var(--step-1);
+  line-height: 1.4;
+}
+
+.packageIncludes {
+  grid-area: includes;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: #c4c9cf;
+}
+
+.packageIncludes li {
+  padding: 0.55rem 0;
+  border-bottom: 1px solid rgb(236 237 232 / 0.14);
+}
+
+.packageIncludes li:first-child {
+  padding-top: 0;
+}
+
+.packageAction {
+  grid-area: action;
+  align-self: end;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.5rem;
+}
+
+.packageAction :global(.button) {
+  --button-bg: var(--paper);
+  --button-fg: var(--ink);
+}
+
+.packages :global(:focus-visible) {
+  outline-color: #9fb0ff;
+}
+
+.process {
+  border-bottom: 1px solid var(--rule);
+}
+
+.processAside {
+  grid-column: 1 / span 5;
+  align-self: start;
+  position: sticky;
+  top: 7rem;
+  display: grid;
+  gap: 1.5rem;
+}
+
+.counter {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+  overflow: hidden;
+}
+
+.counterNumber {
+  display: inline-block;
+  font-size: clamp(5rem, 3rem + 7vw, 10rem);
+  font-weight: 250;
+  font-stretch: 125%;
+  line-height: 0.85;
+  letter-spacing: -0.06em;
+  font-variant-numeric: tabular-nums;
+  animation: tick 520ms var(--ease-out) both;
+}
+
+.counterTotal {
+  color: var(--ink-3);
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes tick {
+  from {
+    transform: translate3d(0, 40%, 0);
+    opacity: 0;
+  }
+}
+
+.progress {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 4px;
+  max-width: 22rem;
+}
+
+.progress span {
+  height: 2px;
+  background: var(--rule);
+  transition: background-color var(--t-mid) ease;
+}
+
+.progress span[data-done] {
+  background: var(--accent);
+}
+
+.steps {
+  grid-column: 7 / -1;
+  margin: 0;
+}
+
+.step {
+  display: grid;
+  grid-template-columns: 3rem minmax(0, 1fr);
+  column-gap: 1rem;
+  row-gap: 0.75rem;
+  padding: clamp(2.5rem, 6vh, 4rem) 0;
+  border-top: 1px solid var(--rule);
+}
+
+.stepNumber {
+  grid-row: 1 / span 2;
+  padding-top: 0.6rem;
+  color: var(--ink-3);
+  font-size: var(--step--1);
+  font-variant-numeric: tabular-nums;
+}
+
+.stepName {
+  color: var(--ink-3);
+  font-size: var(--step-3);
+  font-weight: 400;
+  font-stretch: 116%;
+  letter-spacing: -0.035em;
+  transition: color 400ms ease;
+}
+
+.stepText {
+  color: var(--ink-3);
+  max-width: 30em;
+  transition: color 400ms ease;
+}
+
+.step[data-current] .stepName {
+  color: var(--ink);
+}
+
+.step[data-current] .stepText {
+  color: var(--ink-2);
+}
+
+.faqTitle {
+  grid-column: 1 / span 4;
+  align-self: start;
+}
+
+.faqList {
+  grid-column: 6 / -1;
+  border-bottom: 1px solid var(--rule);
+}
+
+.faq {
+  border-top: 1px solid var(--rule);
+}
+
+.faqQ {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  min-height: 3.5rem;
+  padding: 1.1rem 0;
+  cursor: pointer;
+  list-style: none;
+  font-size: var(--step-1);
+  font-weight: 460;
+  font-stretch: 106%;
+}
+
+.faqQ::-webkit-details-marker {
+  display: none;
+}
+
+.faqIcon {
+  position: relative;
+  flex: none;
+  width: 0.875rem;
+  height: 0.875rem;
+}
+
+.faqIcon::before,
+.faqIcon::after {
+  content: '';
+  position: absolute;
+  inset: calc(50% - 0.75px) 0 auto;
+  height: 1.5px;
+  background: currentColor;
+  transition: transform var(--t-mid) var(--ease-out);
+}
+
+.faqIcon::after {
+  transform: rotate(90deg);
+}
+
+.faq[open] .faqIcon::after {
+  transform: rotate(0deg);
+}
+
+.faqA {
+  padding: 0 3rem 1.6rem 0;
+  color: var(--ink-2);
+  max-width: 40em;
+}
+
+.faq[open] .faqA {
+  animation: open 360ms var(--ease-out);
+}
+
+@keyframes open {
+  from {
+    opacity: 0;
+    transform: translateY(-0.4rem);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .faqQ:hover {
+    color: var(--accent);
+  }
+}
+
+@media (max-width: 900px) {
+  .disciplineHead,
+  .offerings,
+  .packagesHead h2,
+  .packagesNote,
+  .processAside,
+  .steps,
+  .faqTitle,
+  .faqList {
+    grid-column: 1 / -1;
+  }
+  .disciplineHead {
+    position: static;
+    margin-bottom: 1.5rem;
+  }
+  .processAside {
+    position: static;
+    margin-bottom: 2rem;
+  }
+  .counter,
+  .progress {
+    display: none;
+  }
+  .step .stepName {
+    color: var(--ink);
+  }
+  .step .stepText {
+    color: var(--ink-2);
+  }
+  .faqTitle {
+    margin-bottom: 1.5rem;
+  }
+}
+
+@media (max-width: 720px) {
+  .offerings {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .package {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      'name'
+      'for'
+      'includes'
+      'action';
+    grid-template-rows: none;
+  }
+  .faqA {
+    padding-right: 0;
+  }
+}

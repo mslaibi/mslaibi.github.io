@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://mslaibi.github.io/sitemap.xml
